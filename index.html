@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeatPicker | Escolha de assentos</title>
+  <meta name="description" content="Escolha de assentos de cinema: sessões, mapa da sala, poltronas para cadeirantes, meia-entrada, resumo do pedido e ingresso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca">CINE<span>LUZ</span></h1>
+    <ol class="passos" aria-label="Etapas">
+      <li class="feito">Sessão</li><li class="atual" id="p-assentos">Assentos</li><li id="p-ingressos">Ingressos</li><li id="p-pronto">Pronto</li>
+    </ol>
+  </header>
+
+  <main class="app">
+    <section class="filme" aria-label="Filme e sessão">
+      <div class="poster" id="poster" aria-hidden="true"></div>
+      <div class="filme__info">
+        <h2 id="f-titulo"></h2>
+        <p class="tags" id="f-tags"></p>
+        <div class="datas" id="datas" role="tablist" aria-label="Dia"></div>
+        <div class="sessoes" id="sessoes" aria-label="Horário"></div>
+      </div>
+    </section>
+
+    <div class="grade">
+      <section class="sala" aria-label="Mapa da sala">
+        <div class="tela"><span>TELA</span></div>
+        <div class="mapa" id="mapa" role="grid"></div>
+        <ul class="legenda">
+          <li><i class="s livre"></i>Livre</li><li><i class="s sel"></i>Escolhido</li><li><i class="s ocup"></i>Ocupado</li><li><i class="s pcd">♿</i>Cadeirante</li><li><i class="s vip"></i>VIP</li>
+        </ul>
+      </section>
+
+      <aside class="pedido" aria-label="Resumo do pedido">
+        <h3>Seus assentos</h3>
+        <p class="vazio" id="vazio">Toque nas poltronas para escolher (até 8).</p>
+        <ul class="ingressos" id="ingressos"></ul>
+        <div class="totais" id="totais" hidden>
+          <div><span>Ingressos</span><b id="t-ing"></b></div>
+          <div><span>Taxa de conveniência</span><b id="t-taxa"></b></div>
+          <div class="total"><span>Total</span><b id="t-total"></b></div>
+        </div>
+        <p class="aviso-meia" id="aviso-meia" hidden>Meia-entrada: apresente documento na entrada.</p>
+        <button class="btn" id="continuar" disabled>Continuar</button>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
+    <div class="ticket" id="ticket"></div>
+    <form method="dialog" class="dlg-acoes"><button class="btn ghost" id="nova-compra" value="nova">Nova compra</button><button class="btn" value="ok">Fechar</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

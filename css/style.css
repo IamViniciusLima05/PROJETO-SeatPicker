@@ -1,0 +1,96 @@
+/* SeatPicker — sala escura de cinema com detalhes em âmbar */
+:root { --fundo: #0e0c12; --painel: #19161f; --painel2: #241f2c; --texto: #f3eee6; --suave: #9b93a8; --ambar: #ffb547; --vermelho: #ff5d5d; --azul: #4ea8ff; --livre: #4b4360; --vip: #8b5cf6; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fundo); }
+body { margin: 0; color: var(--texto); font: 15px/1.5 "DM Sans", system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #2a2433; flex-wrap: wrap; }
+.marca { margin: 0; font: 34px/1 "Bebas Neue", sans-serif; letter-spacing: 2px; }
+.marca span { color: var(--ambar); }
+.passos { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--suave); }
+.passos li { padding: 4px 12px; border-radius: 999px; background: var(--painel); }
+.passos li.feito { color: var(--ambar); }
+.passos li.atual { background: var(--ambar); color: #1b1305; font-weight: 700; }
+.app { width: min(1140px, 100%); margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 20px; }
+.filme { display: flex; gap: 18px; align-items: flex-start; }
+.poster { width: 110px; aspect-ratio: 2 / 3; border-radius: 10px; flex: none; background: var(--g); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.poster::after { content: attr(data-t); position: absolute; left: 8px; right: 8px; bottom: 10px; font: 20px/0.95 "Bebas Neue", sans-serif; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+.filme__info { flex: 1; display: grid; gap: 10px; }
+.filme h2 { margin: 0; font: 40px/1 "Bebas Neue", sans-serif; letter-spacing: 1px; }
+.tags { margin: 0; display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--suave); }
+.tags span { border: 1px solid #3a3346; border-radius: 6px; padding: 1px 8px; }
+.tags .ci { background: #f59e0b; color: #000; border-color: #f59e0b; font-weight: 700; }
+.datas, .sessoes { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.datas button { flex: none; border: 1px solid #3a3346; background: none; border-radius: 12px; padding: 6px 12px; cursor: pointer; display: grid; justify-items: center; line-height: 1.2; min-width: 58px; }
+.datas button small { color: var(--suave); font-size: 11px; text-transform: uppercase; }
+.datas button b { font-size: 18px; }
+.datas [aria-selected="true"] { border-color: var(--ambar); background: rgba(255, 181, 71, .12); }
+.sessoes button { flex: none; border: 1px solid #3a3346; background: var(--painel); border-radius: 10px; padding: 6px 14px; cursor: pointer; display: grid; text-align: left; }
+.sessoes button small { font-size: 11px; color: var(--suave); }
+.sessoes [aria-pressed="true"] { background: var(--ambar); color: #1b1305; border-color: var(--ambar); }
+.sessoes [aria-pressed="true"] small { color: #5a3d0c; }
+.sessoes button:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.sala { background: var(--painel); border-radius: 18px; padding: 20px 16px; overflow-x: auto; }
+.tela { height: 40px; margin: 0 8% 26px; border-top: 5px solid var(--ambar); border-radius: 50% 50% 0 0 / 30px 30px 0 0; text-align: center; color: var(--suave); font-size: 12px; letter-spacing: 6px; padding-top: 6px; box-shadow: 0 -18px 30px -18px rgba(255, 181, 71, .6); }
+.mapa { display: grid; gap: 6px; justify-content: center; min-width: max-content; margin: 0 auto; }
+.fila { display: flex; gap: 6px; align-items: center; }
+.fila .rot { width: 18px; text-align: center; color: var(--suave); font-size: 12px; font-weight: 700; }
+.corredor { width: 18px; }
+.s { width: 30px; height: 28px; border-radius: 8px 8px 5px 5px; border: 0; padding: 0; background: var(--livre); cursor: pointer; font-size: 11px; color: transparent; position: relative; display: inline-grid; place-items: center; transition: transform .1s, background .15s; }
+.s::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: -3px; height: 4px; border-radius: 2px; background: inherit; filter: brightness(.8); }
+.s.livre:hover { background: #57506a; color: var(--texto); transform: translateY(-2px); }
+.s.vip { background: var(--vip); }
+.s.vip:hover { background: #a07cff; }
+.s.pcd { background: var(--azul); color: #fff; font-size: 14px; }
+.s.sel { background: var(--ambar); color: #1b1305; font-weight: 700; }
+.s.ocup { background: #2a2433; cursor: not-allowed; }
+.s.ocup::before { content: "✕"; color: #4a4157; font-size: 12px; }
+.legenda { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; list-style: none; padding: 0; margin: 22px 0 0; font-size: 13px; color: var(--suave); }
+.legenda li { display: flex; gap: 6px; align-items: center; }
+.legenda .s { width: 18px; height: 16px; cursor: default; font-size: 10px; }
+.legenda .s::after { display: none; }
+
+.pedido { background: var(--painel); border-radius: 18px; padding: 18px; position: sticky; top: 16px; display: grid; gap: 12px; }
+.pedido h3 { margin: 0; font: 26px "Bebas Neue", sans-serif; letter-spacing: 1px; }
+.vazio { margin: 0; color: var(--suave); font-size: 14px; }
+.ingressos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ingressos li { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; background: var(--painel2); border-radius: 12px; padding: 8px 10px; }
+.ingressos .lugar { font: 22px "Bebas Neue", sans-serif; color: var(--ambar); min-width: 34px; }
+.ingressos select { background: var(--fundo); color: var(--texto); border: 1px solid #3a3346; border-radius: 8px; padding: 4px 6px; font-size: 13px; }
+.ingressos .preco { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ingressos .tirar { border: 0; background: none; color: var(--suave); cursor: pointer; }
+.totais { display: grid; gap: 4px; border-top: 1px dashed #3a3346; padding-top: 10px; }
+.totais div { display: flex; justify-content: space-between; color: var(--suave); font-size: 14px; }
+.totais .total { color: var(--texto); font-size: 18px; font-weight: 700; margin-top: 4px; }
+.aviso-meia { margin: 0; font-size: 12px; color: var(--suave); }
+.btn { border: 0; background: var(--ambar); color: #1b1305; font-weight: 700; padding: 12px 18px; border-radius: 12px; cursor: pointer; font-size: 15px; }
+.btn.ghost { background: var(--painel2); color: var(--texto); }
+.btn:disabled { opacity: .35; cursor: default; }
+
+.dlg { border: 0; background: none; padding: 0; color: var(--texto); width: min(380px, calc(100% - 24px)); }
+.dlg::backdrop { background: rgba(0, 0, 0, .75); }
+.ticket { background: var(--texto); color: #1b1305; border-radius: 18px; overflow: hidden; position: relative; }
+.ticket .t-topo { background: var(--ambar); padding: 16px 18px; }
+.ticket .t-topo h2 { margin: 0; font: 32px/1 "Bebas Neue", sans-serif; }
+.ticket .t-topo p { margin: 4px 0 0; font-size: 13px; }
+.ticket .t-corpo { padding: 16px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-bottom: 2px dashed #c9bfae; }
+.ticket .t-corpo small { display: block; color: #7c6f5c; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.ticket .t-corpo b { font-size: 16px; }
+.ticket .t-cod { padding: 14px 18px 18px; display: grid; justify-items: center; gap: 6px; font: 12px "DM Sans", monospace; color: #7c6f5c; }
+.ticket svg { width: 100%; height: 56px; }
+.dlg-acoes { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--texto); color: #1b1305; font-weight: 700; padding: 10px 18px; border-radius: 12px; z-index: 10; }
+@media (max-width: 880px) {
+  .grade { grid-template-columns: 1fr; }
+  .pedido { position: static; }
+  .poster { width: 80px; }
+  .filme h2 { font-size: 30px; }
+  .passos li:not(.atual) { display: none; }
+  .s { width: 24px; height: 24px; }
+  .mapa, .fila { gap: 4px; }
+  .corredor { width: 10px; }
+}
